@@ -1,0 +1,78 @@
+#1. Escritura de un Archivo de Texto:
+def guardar_nombres():
+    nombres = ["Ana", "Luis", "María", "José", "Carla"]
+    with open('nombres.txt', 'w') as archivo:
+        for nombre in nombres:
+            archivo.write(nombre + '\n')
+
+guardar_nombres()
+
+# 2. Lectura de un Archivo de Texto:
+with open('nombres.txt', 'r') as archivo:
+    for linea in archivo:
+        print(linea.strip()) 
+
+#3. Lectura y Parseo de Números Enteros:
+
+numeros = [1, 3, 4, 5, 6, 12, 67]
+
+with open('registro.txt', 'w') as registro:
+    for numero in numeros:
+        registro.write(str(numero) + '\n')  # Convertimos a texto y agregamos salto de línea 
+
+suma = 0
+with open('registro.txt', 'r') as registro:
+    for linea in registro:
+        suma += int(linea.strip())  # Quitamos el salto de línea y convertimos a entero
+
+print("La suma es:", suma) 
+
+#4. Lectura y Escritura de diccionarios:
+
+mi_diccionario = {"Nombre": "Sara", "Carrera": "LCC", "Matricula": 2229885, "Universidad": "Facultad de Ciencias Físico Matemáticas"}
+
+with open('datos_alumno.txt', 'w') as datos_alumno:
+    for clave, valor in mi_diccionario.items():
+        datos_alumno.write(f"{clave}: {valor}\n")
+datos_alumno.close() 
+
+with open('datos_alumno.txt', 'r') as datos_alumno: 
+    contenido = datos_alumno.read()
+    print(contenido) 
+
+# 5. Escritura de un Archivo de Texto con Formato Específico:
+
+empleados = [
+    {"Nombre": "Ana", "Edad": 28, "Salario": 15000},
+    {"Nombre": "Luis", "Edad": 35, "Salario": 18000},
+    {"Nombre": "Carla", "Edad": 30, "Salario": 17000}
+]
+
+with open('empleados.txt', 'w') as archivo:
+    # Escribir encabezado
+    archivo.write(f"{'Nombre':<10} | {'Edad':<4} | {'Salario':<8}\n")
+    archivo.write(f"{'-'*10}-|{'-'*6}-|{'-'*10}\n")
+    
+    # Escribir cada empleado
+    for emp in empleados:
+        archivo.write(f"{emp['Nombre']:<10} | {emp['Edad']:<4} | ${emp['Salario']:<8}\n")
+
+# 6. Lectura de un Archivo de Texto con Formato Específico:
+empleados = []
+
+with open('empleados.txt', 'r') as archivo:
+    for linea in archivo:
+        datos = linea.strip().split(',')
+        empleado = {"Nombre": datos[0],"Edad": int(datos[1]),"Salario": float(datos[2])}
+        empleados.append(empleado)
+
+# Mostrar los datos
+print("Lista de empleados:")
+for emp in empleados:
+    print(emp)
+
+# Calcular salario promedio
+total_salario = sum(emp["Salario"] for emp in empleados)
+promedio = total_salario / len(empleados)
+
+print(f"Salario promedio: ${promedio:.2f}")
